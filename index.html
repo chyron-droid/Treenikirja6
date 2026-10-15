@@ -367,6 +367,16 @@ textarea{resize:vertical;min-height:56px;}
               <option value="39">VKO 39 — Herkistely</option>
               <option value="40">VKO 40 — Kisa</option>
             </optgroup>
+              <optgroup label="Perusvoimakausi 2026 (vk 42-49)">
+              <option value="42">VKO 42 — Keskikova</option>
+              <option value="43">VKO 43 — Kova</option>
+              <option value="44">VKO 44 — Kova</option>
+              <option value="45">VKO 45 — Helppo</option>
+              <option value="46">VKO 46 — Keskikova</option>
+              <option value="47">VKO 47 — Kova</option>
+              <option value="48">VKO 48 — Kova</option>
+              <option value="49">VKO 49 — Helppo</option>
+              </optgroup>
           </select>
         </div>
         <div class="input-group" style="margin-bottom:0">
@@ -558,7 +568,9 @@ const VKO_TYYPIT={
   16:'Keskikova',17:'Kova',18:'Kova',19:'Helppo',20:'Keskikova',21:'Kova',22:'Kova',23:'Helppo',
   25:'Kova',26:'Kova',
   27:'Helppo',28:'Keskikova',29:'Kova',30:'Kova',31:'Helppo',
-  32:'Kova',33:'Kova',34:'Helppo',35:'Kova',36:'Kova',37:'Helppo',38:'Kova',39:'Herkistely',40:'Kisa'
+  32:'Kova',33:'Kova',34:'Helppo',35:'Kova',36:'Kova',37:'Helppo',38:'Kova',39:'Herkistely',40:'Kisa',
+  42:'Keskikova',43:'Kova',44:'Kova',45:'Helppo',
+  46:'Keskikova',47:'Kova',48:'Kova',49:'Helppo'
 };
 
 // ── UUSI OHJELMA VKO 25-40 ─────────────────────────────────────
@@ -583,6 +595,15 @@ const OHJELMA2_TREENIT = {
   38: { jako: [0,1,2,3], nimet:['Yläkroppa 1','Ala- ja keskikroppa 1','Yläkroppa 2','Ala- ja keskikroppa 2'] },
   39: { jako: [0,1,2], nimet:['Yläkroppa 1','Ala- ja keskikroppa 1','Yläkroppa 2'] },
   40: { jako: [0], nimet:['Kisaviikko (Ma) + Kisa (La)'] },
+  // ── UUSI OHJELMA VKO 42-49 (Perusvoimakausi + alaselän kuntoutus) ──
+  42: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  43: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  44: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  45: { jako: [0,1], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa'] },
+  46: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  47: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  48: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
+  49: { jako: [0,1], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa'] },
 };
 
 const OHJELMA2 = {
@@ -942,6 +963,170 @@ const OHJELMA2 = {
       {name:'Maastaveto (Ma)',sarjat:3,toistot:'1',varaa:'V5-V4-V3',note:'3x1 V5-V4-V3',tauko:'4 min'},
       {name:'Ylätalja V-kahvalla rinnalle (Ma)',sarjat:3,toistot:'5',varaa:'V3',tauko:'4 min'},
       {name:'🏆 VOIMANOSTOKISA Äänekoski (La)',sarjat:1,toistot:'3 nostoa / laji',varaa:'—',note:'Kyykky + Penkki + Maastaveto'},
+    ],
+  ],
+
+  // ── VKO 42 (keskikova) — Perusvoimakausi + alaselän kuntoutus ──
+  42: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(6+6) V3'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(8+8)+(8+8)] V3'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'6',varaa:'V3',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'8+8',varaa:'V7',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'8',varaa:'V3',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'8+8',varaa:'V3',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V3',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(8+8) V3'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V3',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'8+8',varaa:'V3',tauko:'2 min',note:'4x(8+8) V3'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'15',varaa:'V7',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 43 (kova) ──────────────────────────────────────────────
+  43: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(6+6) V2'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(8+8)+(8+8)] V2'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'6',varaa:'V2',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'8+8',varaa:'V6',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'8',varaa:'V2',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'8+8',varaa:'V2',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V2',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(8+8) V2'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V2',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'8+8',varaa:'V2',tauko:'2 min',note:'4x(8+8) V2'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'15',varaa:'V6',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 44 (kova) ──────────────────────────────────────────────
+  44: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(6+6) V1'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V1',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(8+8)+(8+8)] V1'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V1',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'6',varaa:'V1',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'8+8',varaa:'V5',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'8',varaa:'V1',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'8+8',varaa:'V1',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V1',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(8+8) V1'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'8+8',varaa:'V1',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'8+8',varaa:'V1',tauko:'2 min',note:'4x(8+8) V1'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'15',varaa:'V5',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 45 (helppo, 2 treeniä) ─────────────────────────────────
+  45: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:3,toistot:'5+5',varaa:'V3',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'3x(5+5) V3'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:3,toistot:'5+5',varaa:'V3',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:3,toistot:'7+7',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'3x[(7+7)+(7+7)] V3'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:3,toistot:'7+7',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'5',varaa:'V3',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'7+7',varaa:'V6',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:2,toistot:'7',varaa:'V3',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:2,toistot:'7+7',varaa:'V3',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 46 (keskikova) ─────────────────────────────────────────
+  46: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V3',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(4+4) V3'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V3',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(6+6)+(6+6)] V3'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'4',varaa:'V3',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'6+6',varaa:'V6',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'6',varaa:'V3',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'6+6',varaa:'V3',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(6+6) V3'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'6+6',varaa:'V3',tauko:'2 min',note:'4x(6+6) V3'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'12',varaa:'V6',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 47 (kova) ──────────────────────────────────────────────
+  47: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V2',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(4+4) V2'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V2',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(6+6)+(6+6)] V2'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'4',varaa:'V2',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'6+6',varaa:'V5',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'6',varaa:'V2',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'6+6',varaa:'V2',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(6+6) V2'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'6+6',varaa:'V2',tauko:'2 min',note:'4x(6+6) V2'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'12',varaa:'V5',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 48 (kova) ──────────────────────────────────────────────
+  48: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V1',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'4x(4+4) V1'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'4+4',varaa:'V1',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'4x[(6+6)+(6+6)] V1'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'4',varaa:'V1',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'6+6',varaa:'V4',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:3,toistot:'6',varaa:'V1',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:3,toistot:'6+6',varaa:'V1',tauko:'3 min'},
+    ],
+    [ // T3 Koko kroppa
+      {name:'Käsipainopenkkipunnerrus (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'4 min',vuoroPari:'Vastaoteleuanveto',note:'4x(6+6) V1'},
+      {name:'Vastaoteleuanveto (vuorosarjoina)',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'4 min',vuoroPari:'Käsipainopenkkipunnerrus'},
+      {name:'Bulgarialainen askelkyykky',sarjat:4,toistot:'6+6',varaa:'V1',tauko:'2 min',note:'4x(6+6) V1'},
+      {name:'45° lonkanojennuspenkki',sarjat:4,toistot:'12',varaa:'V4',tauko:'3 min'},
+    ],
+  ],
+
+  // ── VKO 49 (helppo, 2 treeniä) ─────────────────────────────────
+  49: [
+    [ // T1 Yläkroppa
+      {name:'Penkkipunnerrus (vuorosarjoina)',sarjat:3,toistot:'5+5',varaa:'V2',tauko:'4 min',vuoroPari:'Myötäoteleuanveto',note:'3x(5+5) V2'},
+      {name:'Myötäoteleuanveto (vuorosarjoina)',sarjat:3,toistot:'5+5',varaa:'V2',tauko:'4 min',vuoroPari:'Penkkipunnerrus'},
+      {name:'Yhden käden käsipainopystypunnerrus seisten (vuorosarjoina)',sarjat:3,toistot:'7+7',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden alatalja',note:'3x[(7+7)+(7+7)] V2'},
+      {name:'Yhden käden alatalja (vuorosarjoina)',sarjat:3,toistot:'7+7',varaa:'V2',tauko:'3 min',vuoroPari:'Yhden käden käsipainopystypunnerrus seisten'},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:'Takakyykky',sarjat:4,toistot:'5',varaa:'V2',tauko:'4 min'},
+      {name:'Yhden jalan suorin jaloin maastaveto smithissä',sarjat:4,toistot:'5+5',varaa:'V4',tauko:'3 min'},
+      {name:'Rekkilinkkarit suoraan',sarjat:2,toistot:'7',varaa:'V2',tauko:'3 min'},
+      {name:'Puunhakkaaja',sarjat:2,toistot:'7+7',varaa:'V2',tauko:'3 min'},
     ],
   ],
 };
