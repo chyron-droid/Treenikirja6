@@ -377,6 +377,16 @@ textarea{resize:vertical;min-height:56px;}
               <option value="48">VKO 48 — Kova</option>
               <option value="49">VKO 49 — Helppo</option>
               </optgroup>
+              <optgroup label="Hybridi + mave-perusvoima (vk 50/2026–4/2027)">
+              <option value="50">VKO 50 — Keskikova</option>
+              <option value="51">VKO 51 — Kova</option>
+              <option value="52">VKO 52 — Kova</option>
+              <option value="53">VKO 53 — Helppo</option>
+              <option value="101">VKO 1 — Keskikova</option>
+              <option value="102">VKO 2 — Kova</option>
+              <option value="103">VKO 3 — Kova</option>
+              <option value="104">VKO 4 — Helppo</option>
+              </optgroup>
           </select>
         </div>
         <div class="input-group" style="margin-bottom:0">
@@ -570,7 +580,8 @@ const VKO_TYYPIT={
   27:'Helppo',28:'Keskikova',29:'Kova',30:'Kova',31:'Helppo',
   32:'Kova',33:'Kova',34:'Helppo',35:'Kova',36:'Kova',37:'Helppo',38:'Kova',39:'Herkistely',40:'Kisa',
   42:'Keskikova',43:'Kova',44:'Kova',45:'Helppo',
-  46:'Keskikova',47:'Kova',48:'Kova',49:'Helppo'
+  46:'Keskikova',47:'Kova',48:'Kova',49:'Helppo',
+  50:'Keskikova',51:'Kova',52:'Kova',53:'Helppo',101:'Keskikova',102:'Kova',103:'Kova',104:'Helppo'
 };
 
 // ── UUSI OHJELMA VKO 25-40 ─────────────────────────────────────
@@ -604,6 +615,16 @@ const OHJELMA2_TREENIT = {
   47: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
   48: { jako: [0,1,2], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa','T3 Koko kroppa'] },
   49: { jako: [0,1], nimet:['T1 Yläkroppa','T2 Ala- ja keskikroppa'] },
+  // ── OHJELMA VKO 50/2026–4/2027 (Hybridikausi penkki+kyykky, mavessa sisäänajava perusvoimakausi) ──
+  // Vuoden 2027 viikot 1–4 tallennetaan avaimilla 101–104 (näytetään VKO 1–4)
+  50: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  51: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  52: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  53: { jako: [0, 1], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa"] },
+  101: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  102: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  103: { jako: [0, 1, 2], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa", "T3 Koko kroppa"] },
+  104: { jako: [0, 1], nimet:["T1 Yläkroppa", "T2 Ala- ja keskikroppa"] },
 };
 
 const OHJELMA2 = {
@@ -1129,6 +1150,194 @@ const OHJELMA2 = {
       {name:'Puunhakkaaja',sarjat:2,toistot:'7+7',varaa:'V2',tauko:'3 min'},
     ],
   ],
+
+  // ── VKO 50/2026 (keskikova) ──
+  50: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V2",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(3+3) V2"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"3",varaa:"V2",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"5",varaa:"V2",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(5+5) V2"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"5",varaa:"V2",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V2",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(8+8) V2"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V2",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"3",varaa:"V3",tauko:"4 min",note:"3x3 V3"},
+      {name:"Maastaveto",sarjat:3,toistot:"6",varaa:"V5",tauko:"4 min",note:"3x6 V5"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V2",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(8+8)+(8+8)] V2"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V2",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"9",varaa:"V3",tauko:"3 min",note:"4x9 V3"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"3",varaa:"V3",tauko:"4 min",note:"3x3 V3"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V2",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x3 V2 + leuat 4x6 V2 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"6",varaa:"V2",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"6",varaa:"V5",tauko:"4 min",note:"3x6 V5"},
+    ],
+  ],
+
+  // ── VKO 51/2026 (kova) ──
+  51: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V1",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(3+3) V1"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"3",varaa:"V1",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"5",varaa:"V1",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(5+5) V1"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"5",varaa:"V1",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V1",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(8+8) V1"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V1",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"3",varaa:"V2",tauko:"4 min",note:"3x3 V2"},
+      {name:"Maastaveto",sarjat:3,toistot:"6",varaa:"V4",tauko:"4 min",note:"3x6 V4"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V1",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(8+8)+(8+8)] V1"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V1",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"9",varaa:"V2",tauko:"3 min",note:"4x9 V2"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"3",varaa:"V2",tauko:"4 min",note:"3x3 V2"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V1",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x3 V1 + leuat 4x6 V1 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"6",varaa:"V1",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"6",varaa:"V4",tauko:"4 min",note:"3x6 V4"},
+    ],
+  ],
+
+  // ── VKO 52/2026 (kova) ──
+  52: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(3+3) V2,5-V1,5-V0,5"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"3",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"5",varaa:"V0,5",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(5+5) V0,5"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"5",varaa:"V0,5",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V0,5",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(8+8) V0,5"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"8",varaa:"V0,5",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"3",varaa:"V3-V2-V1",tauko:"4 min",note:"3x3 V3-V2-V1"},
+      {name:"Maastaveto",sarjat:3,toistot:"6",varaa:"V3",tauko:"4 min",note:"3x6 V3"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V0,5",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(8+8)+(8+8)] V0,5"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"8+8",varaa:"V0,5",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"9",varaa:"V1",tauko:"3 min",note:"4x9 V1"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"3",varaa:"V3-V2-V1",tauko:"4 min",note:"3x3 V3-V2-V1"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"3",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x3 V2,5-V1,5-V0,5 + leuat 4x6 V0,5 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"6",varaa:"V0,5",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"6",varaa:"V3",tauko:"4 min",note:"3x6 V3"},
+    ],
+  ],
+
+  // ── VKO 53/2026 (helppo, 2 treeniä) ──
+  53: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V3",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(2+2) V3"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"2",varaa:"V3",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:2,toistot:"4",varaa:"V3",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"2x(4+4) V3"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:2,toistot:"4",varaa:"V3",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:2,toistot:"7",varaa:"V3",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"2x(7+7) V3"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:2,toistot:"7",varaa:"V3",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"2",varaa:"V4",tauko:"4 min",note:"3x2 V4"},
+      {name:"Maastaveto",sarjat:3,toistot:"5",varaa:"V5",tauko:"4 min",note:"3x5 V5"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"7+7",varaa:"V3",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(7+7)+(7+7)] V3"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"7+7",varaa:"V3",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:2,toistot:"6",varaa:"V4",tauko:"3 min",note:"2x6 V4"},
+    ],
+  ],
+
+  // ── VKO 1/2027 (keskikova) ──
+  101: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V2",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(2+2) V2"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"2",varaa:"V2",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"4",varaa:"V2",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(4+4) V2"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"4",varaa:"V2",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V2",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(6+6) V2"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V2",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"2",varaa:"V3",tauko:"4 min",note:"3x2 V3"},
+      {name:"Maastaveto",sarjat:3,toistot:"4",varaa:"V5",tauko:"4 min",note:"3x4 V5"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V2",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(6+6)+(6+6)] V2"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V2",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"6",varaa:"V3",tauko:"3 min",note:"4x6 V3"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"2",varaa:"V3",tauko:"4 min",note:"3x2 V3"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V2",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x2 V2 + leuat 4x4 V2 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"4",varaa:"V2",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"4",varaa:"V5",tauko:"4 min",note:"3x4 V5"},
+    ],
+  ],
+
+  // ── VKO 2/2027 (kova) ──
+  102: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V1",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(2+2) V1"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"2",varaa:"V1",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"4",varaa:"V1",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(4+4) V1"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"4",varaa:"V1",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V1",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(6+6) V1"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V1",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"2",varaa:"V2",tauko:"4 min",note:"3x2 V2"},
+      {name:"Maastaveto",sarjat:3,toistot:"4",varaa:"V4",tauko:"4 min",note:"3x4 V4"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V1",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(6+6)+(6+6)] V1"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V1",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"6",varaa:"V2",tauko:"3 min",note:"4x6 V2"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"2",varaa:"V2",tauko:"4 min",note:"3x2 V2"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V1",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x2 V1 + leuat 4x4 V1 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"4",varaa:"V1",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"4",varaa:"V4",tauko:"4 min",note:"3x4 V4"},
+    ],
+  ],
+
+  // ── VKO 3/2027 (kova) ──
+  103: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(2+2) V2,5-V1,5-V0,5"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"2",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"4",varaa:"V0,5",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(4+4) V0,5"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:3,toistot:"4",varaa:"V0,5",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V0,5",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"3x(6+6) V0,5"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:3,toistot:"6",varaa:"V0,5",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"2",varaa:"V1",tauko:"4 min",note:"3x2 V1"},
+      {name:"Maastaveto",sarjat:3,toistot:"4",varaa:"V3",tauko:"4 min",note:"3x4 V3"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V0,5",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(6+6)+(6+6)] V0,5"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"6+6",varaa:"V0,5",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:4,toistot:"6",varaa:"V1",tauko:"3 min",note:"4x6 V1"},
+    ],
+    [ // T3 Koko kroppa
+      {name:"Takakyykky 2 s alastopeilla",sarjat:3,toistot:"2",varaa:"V1",tauko:"4 min",note:"3x2 V1"},
+      {name:"Kapea penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"2",varaa:"V2,5-V1,5-V0,5",tauko:"4 min",vuoroPari:"Rengasleuanveto myötäotteelta vastaotteelle",note:"3x2 V2,5-V1,5-V0,5 + leuat 4x4 V0,5 vuorosarjoina"},
+      {name:"Rengasleuanveto myötäotteelta vastaotteelle (vuorosarjoina)",sarjat:4,toistot:"4",varaa:"V0,5",tauko:"4 min",vuoroPari:"Kapea penkkipunnerrus"},
+      {name:"Trapbar-maastaveto normimaastavetokorkeudesta",sarjat:3,toistot:"4",varaa:"V3",tauko:"4 min",note:"3x4 V3"},
+    ],
+  ],
+
+  // ── VKO 4/2027 (helppo, 2 treeniä) ──
+  104: [
+    [ // T1 Yläkroppa
+      {name:"Penkkipunnerrus (vuorosarjoina)",sarjat:3,toistot:"1",varaa:"V3",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"3x(1+1) V3"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 1. pari)",sarjat:3,toistot:"1",varaa:"V3",tauko:"4 min",vuoroPari:"Penkkipunnerrus"},
+      {name:"Käsipainopenkkipunnerrus (vuorosarjoina)",sarjat:2,toistot:"6",varaa:"V3",tauko:"4 min",vuoroPari:"Vastaoteleuanveto",note:"2x(6+6) V3"},
+      {name:"Vastaoteleuanveto (vuorosarjoina, 2. pari)",sarjat:2,toistot:"6",varaa:"V3",tauko:"4 min",vuoroPari:"Käsipainopenkkipunnerrus"},
+      {name:"Vinopenkkipunnerrus 45° (vuorosarjoina)",sarjat:2,toistot:"5",varaa:"V3",tauko:"4 min",vuoroPari:"Ylätalja V-kahvalla rinnalle",note:"2x(5+5) V3"},
+      {name:"Ylätalja V-kahvalla rinnalle (vuorosarjoina)",sarjat:2,toistot:"5",varaa:"V3",tauko:"4 min",vuoroPari:"Vinopenkkipunnerrus 45°"},
+    ],
+    [ // T2 Ala- ja keskikroppa
+      {name:"Takakyykky",sarjat:3,toistot:"1",varaa:"V3",tauko:"4 min",note:"3x1 V3"},
+      {name:"Maastaveto",sarjat:3,toistot:"6",varaa:"V3",tauko:"4 min",note:"3x6 V3"},
+      {name:"Yhden jalan polven koukistus istuen (vuorosarjoina)",sarjat:3,toistot:"5+5",varaa:"V3",tauko:"3 min",vuoroPari:"Yhden jalan polven ojennus istuen",note:"3x[(5+5)+(5+5)] V3"},
+      {name:"Yhden jalan polven ojennus istuen (vuorosarjoina)",sarjat:3,toistot:"5+5",varaa:"V3",tauko:"3 min",vuoroPari:"Yhden jalan polven koukistus istuen"},
+      {name:"Istumaannousut vinolaudalla suoraan-kiertäen-kiertäen",sarjat:2,toistot:"12",varaa:"V3",tauko:"3 min",note:"2x12 V3"},
+    ],
+  ],
 };
 
 
@@ -1152,10 +1361,11 @@ function init(){
   document.getElementById('rm-k').textContent=S.settings.k1rm;
   document.getElementById('rm-p').textContent=S.settings.p1rm;
   document.getElementById('rm-m').textContent=S.settings.m1rm;
-  const now=new Date(),jan1=new Date(now.getFullYear(),0,1);
-  const wk=Math.ceil((((now-jan1)/86400000)+jan1.getDay()+1)/7);
-  const allVkot=[16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40];
-  currentVko=allVkot.includes(wk)?wk:25;
+  // Valitse automaattisesti kuluva ISO-viikko (vuoden 2027 vk 1–24 = avaimet 101–124)
+  const iso=isoWeek(new Date());
+  const allVkot=Object.keys(VKO_TYYPIT).map(Number);
+  const key=(iso.year>=2027&&allVkot.includes(100+iso.week))?100+iso.week:iso.week;
+  currentVko=allVkot.includes(key)?key:Math.max(...allVkot);
   document.getElementById('vko-sel').value=currentVko;
   // Lataa tallennetut yhteysasetukset
   const savedUrl=localStorage.getItem('p500_script_url')||'';
@@ -1171,6 +1381,15 @@ function init(){
   }
   renderTabs();renderForm();renderHistory();calcTable();tavoiteBlock();
 }
+
+function isoWeek(d){
+  const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+  const y1=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  return{year:t.getUTCFullYear(),week:Math.ceil(((t-y1)/86400000+1)/7)};
+}
+// Näytettävä viikkonumero: avaimet >100 ovat seuraavan vuoden viikkoja (101 = VKO 1)
+function vkoLabel(v){return v>100?v-100:v;}
 
 function today(){return new Date().toISOString().split('T')[0];}
 
@@ -1288,7 +1507,7 @@ function renderForm(){
   const nimet=getTreeniNimet(currentVko);
   const tiIdx=available.indexOf(currentTreeniIdx);
   const treeniNimi=nimet[tiIdx]||TREENI_NIMET[currentTreeniIdx]||'Treeni';
-  document.getElementById('treeni-otsikko').textContent=`VKO ${currentVko} · ${treeniNimi} (${VKO_TYYPIT[currentVko]||''})`;
+  document.getElementById('treeni-otsikko').textContent=`VKO ${vkoLabel(currentVko)} · ${treeniNimi} (${VKO_TYYPIT[currentVko]||''})`;
 
   const cont=document.getElementById('exercises-container');
   cont.innerHTML='';
@@ -1355,7 +1574,7 @@ function collectData(){
     block.querySelectorAll('.set-row').forEach(row=>{const inp=row.querySelectorAll('input');if(inp.length>=3){sets.push({weight:inp[0].value,reps:inp[1].value,rpe:inp[2].value});}});
     exercises.push({name,comment,sets});
   });
-  return{id:Date.now(),date:document.getElementById('pvm').value,week:`VKO ${currentVko}`,type:TREENI_NIMET[currentTreeniIdx],vkoNum:currentVko,uni:document.getElementById('uni').value,valmius:document.getElementById('valmius').value,comment:document.getElementById('yleiskommentti').value,exercises};
+  return{id:Date.now(),date:document.getElementById('pvm').value,week:`VKO ${vkoLabel(currentVko)}`,type:TREENI_NIMET[currentTreeniIdx],vkoNum:currentVko,uni:document.getElementById('uni').value,valmius:document.getElementById('valmius').value,comment:document.getElementById('yleiskommentti').value,exercises};
 }
 
 async function saveTreeni(){
