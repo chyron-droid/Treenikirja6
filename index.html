@@ -573,6 +573,9 @@ const VKO_PARAMS = {
   22:{varaa_main:'V1',varaa_hyper:'V0,5',sarjat_lisays:1,toistot_mod:-2,vain_treenit:null},
   23:{varaa_main:'V2',varaa_hyper:'V2',sarjat_lisays:1,toistot_mod:-1,vain_treenit:[0,3]},
 };
+// ── AKTIIVINEN OHJELMA ── Vain nämä viikot näytetään valikossa (vanhat ohjelmat säilyvät koodissa historiaa varten).
+// Uutta ohjelmaa lisättäessä: vaihda tähän uuden ohjelman viikot.
+const AKTIIVISET_VKOT=[50,51,52,53,101,102,103,104];
 const TREENI_NIMET=['Yläkroppa 1','Ala- ja keskikroppa 1','Yläkroppa 2','Ala- ja keskikroppa 2'];
 const VKO_TYYPIT={
   16:'Keskikova',17:'Kova',18:'Kova',19:'Helppo',20:'Keskikova',21:'Kova',22:'Kova',23:'Helppo',
@@ -1363,9 +1366,10 @@ function init(){
   document.getElementById('rm-m').textContent=S.settings.m1rm;
   // Valitse automaattisesti kuluva ISO-viikko (vuoden 2027 vk 1–24 = avaimet 101–124)
   const iso=isoWeek(new Date());
-  const allVkot=Object.keys(VKO_TYYPIT).map(Number);
+  piilotaVanhatViikot();
+  const allVkot=AKTIIVISET_VKOT;
   const key=(iso.year>=2027&&allVkot.includes(100+iso.week))?100+iso.week:iso.week;
-  currentVko=allVkot.includes(key)?key:Math.max(...allVkot);
+  currentVko=allVkot.includes(key)?key:allVkot[0];
   document.getElementById('vko-sel').value=currentVko;
   // Lataa tallennetut yhteysasetukset
   const savedUrl=localStorage.getItem('p500_script_url')||'';
@@ -1382,6 +1386,18 @@ function init(){
   renderTabs();renderForm();renderHistory();calcTable();tavoiteBlock();
 }
 
+// Poistaa valikosta muut kuin aktiivisen ohjelman viikot (iOS Safari ei tue <option>-piilotusta CSS:llä)
+function piilotaVanhatViikot(){
+  const sel=document.getElementById('vko-sel');
+  [...sel.querySelectorAll('option')].forEach(o=>{if(!AKTIIVISET_VKOT.includes(Number(o.value)))o.remove();});
+  [...sel.querySelectorAll('optgroup')].forEach(g=>{if(!g.children.length)g.remove();});
+}
+// Treenin nimi viikon ja treeni-indeksin perusteella (esim. 'T3 Koko kroppa')
+function treeniNimi(vko,ti){
+  const nimet=getTreeniNimet(vko),avail=getAvailableTreenit(vko);
+  const i=avail.indexOf(ti);
+  return (i>=0&&nimet[i])||TREENI_NIMET[ti]||'Treeni';
+}
 function isoWeek(d){
   const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
   const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
@@ -1574,7 +1590,7 @@ function collectData(){
     block.querySelectorAll('.set-row').forEach(row=>{const inp=row.querySelectorAll('input');if(inp.length>=3){sets.push({weight:inp[0].value,reps:inp[1].value,rpe:inp[2].value});}});
     exercises.push({name,comment,sets});
   });
-  return{id:Date.now(),date:document.getElementById('pvm').value,week:`VKO ${vkoLabel(currentVko)}`,type:TREENI_NIMET[currentTreeniIdx],vkoNum:currentVko,uni:document.getElementById('uni').value,valmius:document.getElementById('valmius').value,comment:document.getElementById('yleiskommentti').value,exercises};
+  return{id:Date.now(),date:document.getElementById('pvm').value,week:`VKO ${vkoLabel(currentVko)}`,type:treeniNimi(currentVko,currentTreeniIdx),treeniIdx:currentTreeniIdx,vkoNum:currentVko,uni:document.getElementById('uni').value,valmius:document.getElementById('valmius').value,comment:document.getElementById('yleiskommentti').value,exercises};
 }
 
 async function saveTreeni(){
@@ -1654,6 +1670,14 @@ async function saveToDrive(data){
 
 function persist(){try{localStorage.setItem('p500_v6',JSON.stringify(S));}catch(e){}}
 
+// Korjaa vanhojen merkintöjen nimen: aiemmin tallennettiin yleisnimi ('Yläkroppa 2') ohjelman oman nimen sijaan
+function historiaNimi(t){
+  const v=Number(t.vkoNum);
+  if(!v||!isOhjelma2(v)||!OHJELMA2_TREENIT[v])return t.type||'';
+  const ti=Number.isInteger(t.treeniIdx)?t.treeniIdx:TREENI_NIMET.indexOf(t.type);
+  return ti>=0?treeniNimi(v,ti):(t.type||'');
+}
+
 function renderHistory(){
   const c=document.getElementById('historia-list');
   if(!S.log.length){c.innerHTML=`<div style="color:var(--text3);font-size:13px;text-align:center;padding:40px 0">Ei treenejä vielä.</div>`;return;}
@@ -1661,7 +1685,7 @@ function renderHistory(){
     const exStr=t.exercises.map(ex=>{const wts=ex.sets.filter(s=>s.weight).map(s=>`${s.weight}×${s.reps||'?'}`).join(', ');return`${ex.name}${wts?' ('+wts+')':''}`; }).join(' · ');
     const v=parseInt(t.valmius);
     const tag=!isNaN(v)?`<span class="tag ${v>=75?'tag-good':v>=55?'tag-ok':'tag-bad'}">${v>=75?'Hyvä':v>=55?'Ok':'Väsynyt'}</span>`:'';
-    return`<div class="history-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><span class="history-date">${t.date} — ${t.week||''}</span>${tag}</div><div class="history-title">${t.type}</div><div class="history-exercises">${exStr||'Ei liikkeitä'}</div></div>`;
+    return`<div class="history-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><span class="history-date">${t.date} — ${t.week||''}</span>${tag}</div><div class="history-title">${historiaNimi(t)}</div><div class="history-exercises">${exStr||'Ei liikkeitä'}</div></div>`;
   }).join('');
 }
 
